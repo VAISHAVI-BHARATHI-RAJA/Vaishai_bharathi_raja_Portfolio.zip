@@ -1,31 +1,51 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Beginner Portfolio</title>
   <style>
+    /* Global styles */
     body {
-      font-family: cursive;
+      font-family: Arial, sans-serif;
       margin: 0;
       background-color: #fdfdfd;
       color: #333;
     }
+
+    /* Navbar */
     nav {
-      background-color: #2c3e50; /* deep navy */
+      background-color: #2c3e50;
       padding: 10px;
       text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
     }
     nav a {
-      color: #ecf0f1; 
+      color: #ecf0f1;
       margin: 10px;
       text-decoration: none;
       font-weight: bold;
     }
     nav a:hover {
-      color: #f39c12; 
+      color: #f39c12;
     }
+    .menu-toggle {
+      display: none;
+      color: #ecf0f1;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* Hero section */
     .hero {
-      background-color: #e8f6f3; 
+      background-color: #e8f6f3;
       text-align: center;
       padding: 60px 20px;
     }
@@ -39,12 +59,16 @@
       text-decoration: none;
       border-radius: 5px;
     }
+
+    /* About */
     #about {
-      background-color: #fef9f4; 
+      background-color: #fef9f4;
       padding: 40px;
     }
+
+    /* Projects */
     #projects {
-      background-color: #f4f6f7; 
+      background-color: #f4f6f7;
       padding: 40px;
     }
     .project {
@@ -59,12 +83,16 @@
       transform: scale(1.02);
       border-color: #f39c12;
     }
+
+    /* Resume */
     #resume {
-      background-color: #eaf2f8; 
+      background-color: #eaf2f8;
       padding: 40px;
     }
+
+    /* Contact */
     #contact {
-      background-color: #fdf2f2; 
+      background-color: #fdf2f2;
       padding: 40px;
     }
     form input, form textarea, form button {
@@ -84,32 +112,63 @@
     form button:hover {
       background: #34495e;
     }
+    /* Form validation styling */
+    input:invalid, textarea:invalid {
+      border: 2px solid red;
+    }
+    input:valid, textarea:valid {
+      border: 2px solid green;
+    }
+
+    /* Footer */
     footer {
       background-color: #2c3e50;
       color: #ecf0f1;
       text-align: center;
       padding: 15px;
     }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      nav .links {
+        display: none;
+        flex-direction: column;
+        background: #2c3e50;
+      }
+      nav .links.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
   </style>
 </head>
 <body>
 
+<!-- Navigation -->
 <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#projects">Projects</a>
-  <a href="#resume">Resume</a>
-  <a href="#contact">Contact</a>
+  <span class="menu-toggle">☰ Menu</span>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </div>
 </nav>
 
+<!-- Hero -->
 <section id="home" class="hero">
   <h1>Hello, I'm Vaishavi</h1>
-  <p>this is my portfolio</p>
+  <p>This is my portfolio</p>
   <a href="#projects" class="btn">See Projects</a>
 </section>
 
+<!-- About -->
 <section id="about">
   <h2>About Me</h2>
+  <img src="https://via.placeholder.com/150" alt="Profile photo of Vaishavi">
   <p>I am learning web development. I enjoy making simple websites with clean colors and layouts.</p>
   <ul>
     <li>HTML</li>
@@ -118,24 +177,27 @@
   </ul>
 </section>
 
+<!-- Projects -->
 <section id="projects">
   <h2>Projects</h2>
   <div class="project">
     <h3>Project 1</h3>
-    <a href="file:///C:/Users/VAISHAVI%20BR/Desktop/HTML/webcolourfull.html">websites</a>
+    <a href="#">Website Example</a>
   </div>
   <div class="project">
     <h3>Project 2</h3>
-    <a href="file:///C:/Users/VAISHAVI%20BR/Desktop/HTML/profile.html">portfolio </a>
+    <a href="#">Portfolio Example</a>
   </div>
 </section>
 
+<!-- Resume -->
 <section id="resume">
   <h2>Resume</h2>
-  <p><b>Education:</b> BTECH-CSE(AIML)</p>
+  <p><b>Education:</b> BTECH-CSE (AIML)</p>
   <p><b>Skills:</b> HTML, CSS, JavaScript</p>
 </section>
 
+<!-- Contact -->
 <section id="contact">
   <h2>Contact Me</h2>
   <form id="contactForm">
@@ -146,11 +208,17 @@
   </form>
 </section>
 
+<!-- Footer -->
 <footer>
-  <p>by Vaish..💗💓</p>
+  <p>by Vaish.. 💗💓</p>
 </footer>
 
 <script>
+  // Toggle menu for mobile
+  document.querySelector(".menu-toggle").addEventListener("click", function() {
+    document.querySelector(".links").classList.toggle("show");
+  });
+
   // Beginner JS: simple form alert
   document.getElementById("contactForm").addEventListener("submit", function(e){
     e.preventDefault();
